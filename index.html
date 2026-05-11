@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="O Grupo Wille é um ecossistema completo de tecnologia, automação, marketing, pagamentos e gestão empresarial para empresas que querem escalar.">
+<title>Grupo Wille — Ecossistema de Tecnologia Empresarial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --y:         #FFCE00;
+  --y-10:      rgba(255,206,0,.10);
+  --y-15:      rgba(255,206,0,.15);
+  --y-20:      rgba(255,206,0,.20);
+  --y-glow:    rgba(255,206,0,.25);
+  --bg:        #070707;
+  --bg2:       #0e0e0e;
+  --bg3:       #141414;
+  --bg4:       #1c1c1c;
+  --fg:        #f5f5f5;
+  --fg2:       #999;
+  --fg3:       #555;
+  --border:    rgba(255,255,255,.06);
+  --border2:   rgba(255,255,255,.10);
+  --border-y:  rgba(255,206,0,.20);
+  --r:         14px;
+  --r2:        20px;
+  --ease:      cubic-bezier(.16,1,.3,1);
+  --font-d:    'Bodoni Moda', serif;
+  --font-b:    'Jost', sans-serif;
+  --font-m:    'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{font-family:var(--font-b);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+::selection{background:var(--y);color:#000}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ═══════════════════════════════════════════
+   BACKGROUND CANVAS
+═══════════════════════════════════════════ */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
+
+.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.25rem,5vw,3rem);
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(7,7,7,.82);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-color:var(--border2);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-size:1.15rem;letter-spacing:.01em;color:var(--fg)}
+.nav-logo-icon{width:30px;height:30px;background:var(--y);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo-icon svg{width:16px;height:16px}
+.nav-center{display:flex;align-items:center;gap:2rem}
+.nav-center a{font-size:.83rem;font-weight:500;color:var(--fg2);transition:color .2s;position:relative}
+.nav-center a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-center a:hover{color:var(--fg)}
+.nav-center a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-pill{font-size:.8rem;font-weight:500;color:var(--fg2);padding:.4rem 1rem;border-radius:99px;border:1px solid var(--border2);transition:border-color .2s,color .2s}
+.nav-pill:hover{border-color:var(--border-y);color:var(--fg)}
+.btn-nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--y);color:#000;padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:700;transition:opacity .2s,transform .2s,box-shadow .2s}
+.btn-nav-cta:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,206,0,.25)}
+.ham{display:none;flex-direction:column;gap:5px;padding:4px;border:none;background:none;cursor:pointer}
+.ham span{display:block;width:21px;height:1.5px;background:var(--fg);border-radius:2px;transition:.25s var(--ease)}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(7,7,7,.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border2);padding:1.5rem clamp(1.25rem,5vw,3rem);z-index:999;flex-direction:column;gap:1rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:.95rem;font-weight:500;color:var(--fg2);padding:.5rem 0;border-bottom:1px solid var(--border);transition:color .2s}
+.mob-menu a:last-child{border:none}
+.mob-menu a:hover{color:var(--y)}
+
+/* ═══════════════════════════════════════════
+   SHARED SECTION
+═══════════════════════════════════════════ */
+section{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+.sec{padding:clamp(80px,10vw,130px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-bottom:1.1rem}
+.eyebrow::before{content:'';width:16px;height:1px;background:var(--y);display:block}
+.sec-title{font-family:var(--font-d);font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.1;letter-spacing:-.01em;color:var(--fg)}
+.sec-title em{font-style:italic;color:var(--y)}
+.sec-desc{font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--fg2);line-height:1.75;margin-top:.875rem;max-width:580px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;font-size:.9rem;font-weight:600;transition:opacity .2s,transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--y);color:#000;padding:.875rem 2rem}
+.btn-primary:hover{box-shadow:0 12px 40px rgba(255,206,0,.28)}
+.btn-secondary{background:transparent;color:var(--fg2);padding:.875rem 1.75rem;border:1px solid var(--border2)}
+.btn-secondary:hover{border-color:rgba(255,255,255,.25);color:var(--fg)}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;position:relative;overflow:hidden;transition:border-color .35s,transform .35s var(--ease),box-shadow .35s}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at var(--mx,50%) var(--my,50%),rgba(255,206,0,.055) 0%,transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{border-color:var(--border-y);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px var(--border-y)}
+.card:hover::before{opacity:1}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.26s}.rd4{transition-delay:.36s}.rd5{transition-delay:.46s}.rd6{transition-delay:.56s}.rd7{transition-delay:.66s}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px clamp(1.25rem,5vw,3rem) 80px;position:relative;z-index:1}
+
+/* Grid BG */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 80%);pointer-events:none}
+
+/* Glow orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb-1{width:700px;height:400px;background:rgba(255,206,0,.09);top:-100px;left:50%;transform:translateX(-50%);animation:orb-pulse 8s ease-in-out infinite}
+.orb-2{width:400px;height:400px;background:rgba(255,206,0,.04);bottom:10%;right:-100px;animation:orb-pulse 12s ease-in-out infinite reverse}
+.orb-3{width:300px;height:300px;background:rgba(255,255,255,.02);bottom:20%;left:-60px;animation:orb-pulse 10s ease-in-out infinite 3s}
+@keyframes orb-pulse{0%,100%{opacity:1;transform:translateX(-50%) scale(1)}50%{opacity:.7;transform:translateX(-50%) scale(1.1)}}
+.orb-2,.orb-3{animation-name:orb-simple}
+@keyframes orb-simple{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.08)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-y);background:var(--y-10);border-radius:99px;padding:.35rem 1rem .35rem .65rem;margin-bottom:2rem;cursor:default}
+.hero-badge-dot{width:7px;height:7px;background:var(--y);border-radius:50%;animation:blink 2.5s ease-in-out infinite}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(255,206,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,206,0,0)}}
+.hero-badge span{font-family:var(--font-m);font-size:.7rem;font-weight:500;color:var(--y);letter-spacing:.1em;text-transform:uppercase}
+
+.hero h1{font-family:var(--font-d);font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.1;letter-spacing:-.01em;color:var(--fg);max-width:980px;margin:0 auto;font-weight:500}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--y) 0%,#fff8a0 50%,var(--y) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-sub{font-size:clamp(.95rem,1.6vw,1.15rem);color:var(--fg2);max-width:640px;margin:1.75rem auto 0;line-height:1.75}
+
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.75rem}
+
+/* Dashboard mock */
+.hero-dash{margin:4rem auto 0;max-width:860px;width:100%;border-radius:var(--r2);border:1px solid var(--border2);background:var(--bg2);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px var(--border),inset 0 1px 0 rgba(255,255,255,.06);position:relative}
+.hero-dash::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
+.dash-bar{background:var(--bg3);padding:.75rem 1.25rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border)}
+.dash-dots{display:flex;gap:6px}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-dot:nth-child(1){background:#ff5f57}
+.dash-dot:nth-child(2){background:#febc2e}
+.dash-dot:nth-child(3){background:#28c840}
+.dash-url{flex:1;background:var(--bg4);border-radius:6px;padding:.3rem .875rem;font-family:var(--font-m);font-size:.7rem;color:var(--fg3);border:1px solid var(--border)}
+.dash-body{padding:1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.dash-stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem;position:relative;overflow:hidden}
+.dash-stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--y),transparent)}
+.dash-stat-label{font-size:.68rem;color:var(--fg3);font-family:var(--font-m);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.dash-stat-val{font-family:var(--font-d);font-size:1.5rem;color:var(--fg);letter-spacing:0;font-weight:400}
+.dash-stat-sub{font-size:.68rem;color:var(--y);margin-top:.2rem}
+.dash-chart{grid-column:span 4;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem;height:90px;display:flex;align-items:flex-end;gap:6px}
+.bar-item{flex:1;border-radius:4px 4px 0 0;background:var(--border);position:relative;transition:background .3s}
+.bar-item.active{background:linear-gradient(to top,rgba(255,206,0,.6),rgba(255,206,0,.2))}
+
+/* Trust row */
+.hero-trust{display:flex;align-items:center;justify-content:center;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.625rem}
+.trust-num{font-family:var(--font-d);font-size:1.1rem;color:var(--fg)}
+.trust-label{font-size:.78rem;color:var(--fg3)}
+.trust-sep{width:1px;height:28px;background:var(--border2)}
+
+/* ═══════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════ */
+.marquee-sec{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:var(--bg);-webkit-mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 92%,transparent 100%)}
+.marquee-inner{display:flex;width:max-content;will-change:transform}
+.marquee-track{display:flex;gap:3rem;flex-shrink:0;padding-right:3rem}
+.marquee-sec:hover .marquee-inner{animation-play-state:paused}
+.m-item{display:flex;align-items:center;gap:.75rem;white-space:nowrap;font-size:.85rem;color:var(--fg3);font-weight:500}
+.m-dot{width:5px;height:5px;background:var(--y);border-radius:50%}
+
+/* ═══════════════════════════════════════════
+   ECOSYSTEM CARDS
+═══════════════════════════════════════════ */
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:4rem}
+.eco-card{background:var(--bg2);padding:2.25rem 2rem;position:relative;overflow:hidden;transition:background .3s}
+.eco-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--y),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.eco-card:hover{background:var(--bg3)}
+.eco-card:hover::before{transform:scaleX(1)}
+.eco-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;flex-shrink:0}
+.eco-icon svg{width:21px;height:21px}
+.eco-num{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--font-m);font-size:.65rem;color:var(--fg3);letter-spacing:.08em}
+.eco-card h3{font-family:var(--font-d);font-size:1.1rem;color:var(--fg);margin-bottom:.5rem;letter-spacing:0;font-weight:400}
+.eco-card .eco-desc{font-size:.845rem;color:var(--fg2);line-height:1.7}
+/* Eco expand button */
+.eco-expand-btn{display:flex;align-items:center;gap:7px;margin-top:1.25rem;background:none;border:1px solid var(--border2);border-radius:8px;padding:.5rem 1.1rem;font-size:.78rem;font-weight:600;color:var(--fg2);cursor:pointer;transition:border-color .25s,color .25s,background .25s;width:fit-content}
+.eco-expand-btn:hover{border-color:var(--border-y);color:var(--y)}
+.eco-expand-btn[aria-expanded="true"]{border-color:var(--border-y);color:var(--y);background:var(--y-10)}
+.eco-expand-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
+.eco-expand-icon svg{width:14px;height:14px}
+.eco-expand-btn[aria-expanded="true"] .eco-expand-icon{transform:rotate(180deg)}
+/* Eco expanded body */
+.eco-body{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s var(--ease),opacity .35s}
+.eco-body.open{opacity:1}
+.eco-body p{font-size:.875rem;color:var(--fg2);line-height:1.75;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.eco-features{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:.875rem}
+.eco-features li{display:flex;align-items:flex-start;gap:.625rem;font-size:.82rem;color:var(--fg2)}
+.eco-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--y);flex-shrink:0;margin-top:.48rem}
+.eco-visit-btn{display:inline-flex;align-items:center;gap:7px;margin-top:1.25rem;background:var(--y);color:#000;padding:.625rem 1.25rem;border-radius:8px;font-size:.82rem;font-weight:700;transition:opacity .2s,transform .2s,box-shadow .2s}
+.eco-visit-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,206,0,.22)}
+.eco-visit-btn svg{width:13px;height:13px;transition:transform .2s}
+.eco-visit-btn:hover svg{transform:translateX(3px)}
+
+/* ═══════════════════════════════════════════
+   FLOW — CONEXÃO
+═══════════════════════════════════════════ */
+.flow-sec{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.flow-container{margin-top:4rem;position:relative}
+.flow-steps{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding:2rem 0}
+.flow-steps::-webkit-scrollbar{height:4px}
+.flow-steps::-webkit-scrollbar-track{background:var(--border)}
+.flow-steps::-webkit-scrollbar-thumb{background:var(--border-y);border-radius:2px}
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:.625rem;flex-shrink:0;position:relative;padding:0 .5rem}
+.flow-icon{width:52px;height:52px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;position:relative;transition:border-color .3s,box-shadow .3s;cursor:default}
+.flow-icon svg{width:22px;height:22px;color:var(--fg2);transition:color .3s}
+.flow-step.active .flow-icon{border-color:var(--y);box-shadow:0 0 20px rgba(255,206,0,.2)}
+.flow-step.active .flow-icon svg{color:var(--y)}
+.flow-label{font-size:.7rem;font-family:var(--font-m);color:var(--fg3);letter-spacing:.06em;text-transform:uppercase;text-align:center;max-width:72px;line-height:1.4}
+.flow-step.active .flow-label{color:var(--y)}
+.flow-arrow{width:40px;height:1px;background:linear-gradient(90deg,var(--border2),var(--border-y));flex-shrink:0;position:relative;top:-22px}
+.flow-arrow::after{content:'›';position:absolute;right:-5px;top:50%;transform:translateY(-50%);color:var(--y);font-size:.8rem;line-height:1}
+
+/* ═══════════════════════════════════════════
+   PROBLEMS — high impact
+═══════════════════════════════════════════ */
+.prob-sec{background:var(--bg);position:relative}
+.prob-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(255,50,50,.04) 0%,transparent 70%);pointer-events:none}
+.prob-intro{text-align:center;max-width:640px;margin:0 auto}
+.prob-intro .sec-desc{max-width:520px;margin:.875rem auto 0}
+.prob-checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:3.5rem}
+.prob-check-item{display:flex;align-items:flex-start;gap:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;position:relative;overflow:hidden;transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s;cursor:default}
+.prob-check-item::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at var(--mx,50%) var(--my,50%),rgba(255,60,60,.05) 0%,transparent 65%);opacity:0;transition:opacity .4s}
+.prob-check-item:hover{border-color:rgba(255,80,80,.25);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.5),0 0 0 1px rgba(255,60,60,.15)}
+.prob-check-item:hover::before{opacity:1}
+.prob-x{width:36px;height:36px;border-radius:9px;background:rgba(255,60,60,.1);border:1px solid rgba(255,80,80,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.prob-x svg{width:16px;height:16px;color:#f87171}
+.prob-check-text{}
+.prob-check-title{font-size:.95rem;font-weight:600;color:var(--fg);margin-bottom:.35rem;line-height:1.3}
+.prob-check-desc{font-size:.83rem;color:var(--fg2);line-height:1.65}
+/* Big impact statement */
+.prob-statement{margin-top:3rem;border:1px solid rgba(255,80,80,.18);border-radius:16px;background:linear-gradient(135deg,rgba(255,40,40,.06) 0%,rgba(255,40,40,.02) 100%);padding:2rem 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.prob-statement-icon{width:52px;height:52px;border-radius:12px;background:rgba(255,60,60,.1);border:1px solid rgba(255,80,80,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prob-statement-icon svg{width:26px;height:26px;color:#f87171}
+.prob-statement-text{}
+.prob-statement-title{font-family:var(--font-d);font-size:1.25rem;color:var(--fg);font-weight:400;line-height:1.3;margin-bottom:.35rem}
+.prob-statement-title em{font-style:italic;color:#f87171}
+.prob-statement-desc{font-size:.875rem;color:var(--fg2);line-height:1.65}
+.prob-statement-cta{margin-left:auto;flex-shrink:0}
+
+
+/* ═══════════════════════════════════════════
+   BENEFITS
+═══════════════════════════════════════════ */
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:4rem}
+.ben-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem 1.5rem;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.ben-card:hover{border-color:var(--border-y);background:var(--bg3);transform:translateY(-3px)}
+.ben-icon{width:40px;height:40px;border-radius:9px;background:var(--y-10);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.ben-icon svg{width:19px;height:19px;color:var(--y)}
+.ben-card h4{font-size:.9rem;font-weight:600;color:var(--fg);margin-bottom:.35rem}
+.ben-card p{font-size:.8rem;color:var(--fg2);line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:4rem;position:relative}
+.how-grid::before{content:'';position:absolute;top:28px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,var(--border-y),transparent);pointer-events:none}
+.how-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;position:relative;transition:border-color .3s}
+.how-item:hover{border-color:var(--border-y)}
+.how-num{width:56px;height:56px;border-radius:50%;background:var(--bg3);border:1px solid var(--border-y);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:var(--font-d);font-size:1.2rem;color:var(--y)}
+.how-item h4{font-size:1rem;font-weight:600;color:var(--fg);margin-bottom:.5rem}
+.how-item p{font-size:.83rem;color:var(--fg2);line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   CLIENTS — Logos
+═══════════════════════════════════════════ */
+.clients-sec{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.clients-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:3rem}
+.client-logo-item{padding:1rem 2rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);font-family:var(--font-d);font-size:1rem;color:var(--fg3);transition:border-color .3s,color .3s,transform .35s var(--ease),background .3s,box-shadow .3s;cursor:default;position:relative;overflow:hidden}
+.client-logo-item::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(255,206,0,.07) 0%,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.client-logo-item:hover{border-color:var(--border-y);color:var(--fg);transform:translateY(-5px);background:var(--bg4);box-shadow:0 20px 48px rgba(0,0,0,.6),0 0 0 1px var(--border-y),0 0 32px rgba(255,206,0,.07)}
+.client-logo-item:hover::before{opacity:1}
+
+/* ═══════════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════════ */
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4rem}
+.result-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;transition:border-color .3s,transform .3s var(--ease)}
+.result-card:hover{border-color:var(--border-y);transform:translateY(-4px)}
+.result-tag{font-family:var(--font-m);font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:1.25rem;display:block}
+.result-num{font-family:var(--font-d);font-size:3rem;color:var(--fg);line-height:1;letter-spacing:-.03em;margin-bottom:.25rem}
+.result-num span{color:var(--y)}
+.result-desc{font-size:.85rem;color:var(--fg2);line-height:1.65;margin-bottom:1.25rem}
+.result-co{font-size:.78rem;color:var(--fg3);font-style:italic}
+
+/* ═══════════════════════════════════════════
+   DEPOIMENTOS
+═══════════════════════════════════════════ */
+.depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4rem}
+.depo-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;transition:border-color .3s}
+.depo-card:hover{border-color:var(--border-y)}
+.depo-quote{font-size:.9rem;color:var(--fg2);line-height:1.75;margin-bottom:1.5rem;position:relative;padding-left:1.25rem}
+.depo-quote::before{content:'"';position:absolute;left:0;top:-.25rem;font-family:var(--font-d);font-size:2rem;color:var(--y);line-height:1}
+.depo-author{display:flex;align-items:center;gap:.875rem}
+.depo-avatar{width:38px;height:38px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:.9rem;color:var(--y);flex-shrink:0}
+.depo-name{font-size:.875rem;font-weight:600;color:var(--fg)}
+.depo-meta{font-size:.75rem;color:var(--fg3)}
+
+/* ═══════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════ */
+.faq-list{margin-top:3.5rem;display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;max-width:800px;margin-left:auto;margin-right:auto}
+.faq-item{background:var(--bg2)}
+.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.35rem 1.75rem;text-align:left;font-size:.93rem;font-weight:500;color:var(--fg);border:none;background:none;cursor:pointer;transition:background .2s}
+.faq-btn:hover{background:var(--bg3)}
+.faq-btn .faq-icon{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.faq-btn .faq-icon svg{width:10px;height:10px;color:var(--fg2);transition:color .3s}
+.faq-item.open .faq-btn .faq-icon{transform:rotate(45deg);border-color:var(--y);background:var(--y-10)}
+.faq-item.open .faq-btn .faq-icon svg{color:var(--y)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq-inner{padding:.25rem 1.75rem 1.35rem;font-size:.875rem;color:var(--fg2);line-height:1.75}
+
+/* ═══════════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════════ */
+.cta-box{border-radius:var(--r2);overflow:hidden;position:relative;text-align:center;padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem);background:linear-gradient(135deg,#0a0a00 0%,#080808 50%,#060600 100%);border:1px solid var(--border-y)}
+.cta-box::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:350px;background:rgba(255,206,0,.08);filter:blur(80px);pointer-events:none;border-radius:50%}
+.cta-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,206,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,206,0,.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.cta-box h2{font-family:var(--font-d);font-size:clamp(2rem,4.5vw,3.8rem);color:var(--fg);letter-spacing:-.01em;line-height:1.1;position:relative;font-weight:500}
+.cta-box h2 em{font-style:normal;color:var(--y)}
+.cta-box p{font-size:1rem;color:var(--fg2);max-width:560px;margin:1.25rem auto 0;position:relative;line-height:1.7}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.75rem;position:relative}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:4.5rem clamp(1.25rem,5vw,3rem) 2.5rem;position:relative;z-index:1}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.footer-brand-row{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-size:1.1rem;color:var(--fg);margin-bottom:1rem}
+.footer-brand-icon{width:28px;height:28px;background:var(--y);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.footer-brand-icon svg{width:15px;height:15px}
+.footer-desc{font-size:.82rem;color:var(--fg3);line-height:1.7;max-width:280px;margin-bottom:1.25rem}
+.footer-social{display:flex;gap:.625rem}
+.footer-soc-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border2);background:var(--bg2);display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.footer-soc-btn:hover{border-color:var(--border-y);background:var(--y-10)}
+.footer-soc-btn svg{width:14px;height:14px;color:var(--fg3)}
+.f-col h5{font-family:var(--font-m);font-size:.65rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:1.1rem}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.f-col a{font-size:.8rem;color:var(--fg3);transition:color .2s}
+.f-col a:hover{color:var(--fg2)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-copy{font-size:.73rem;color:var(--fg3)}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{font-size:.73rem;color:var(--fg3);transition:color .2s}
+.footer-legal a:hover{color:var(--fg2)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .eco-grid{grid-template-columns:repeat(2,1fr)}
+  .prob-checklist{grid-template-columns:1fr}
+  .prob-statement{flex-direction:column;gap:1.25rem}
+  .prob-statement-cta{margin-left:0;width:100%}
+  .prob-statement-cta .btn{width:100%;justify-content:center}
+  .ben-grid{grid-template-columns:repeat(2,1fr)}
+  .how-grid{grid-template-columns:repeat(2,1fr)}
+  .how-grid::before{display:none}
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+  .depo-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .dash-body{grid-template-columns:repeat(2,1fr)}
+  .dash-chart{grid-column:span 2}
+}
+@media(max-width:768px){
+  .nav-center,.nav-pill{display:none}
+  .ham{display:flex}
+  .eco-grid{grid-template-columns:1fr;background:none;border:none;gap:1px}
+  .eco-card{border:1px solid var(--border);border-radius:var(--r)}
+  
+  
+  .ben-grid{grid-template-columns:1fr 1fr}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .results-grid{grid-template-columns:1fr}
+  .depo-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .hero-dash{display:none}
+  .flow-steps{justify-content:flex-start}
+}
+@media(max-width:480px){
+  .prob-checklist,.ben-grid,.how-grid{grid-template-columns:1fr}
+  .hero-trust{gap:1rem}
+  .trust-sep{display:none}
+  .hero h1{font-size:2.4rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<canvas id="bg-canvas"></canvas>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav" role="navigation" aria-label="Principal">
+  <a href="#" class="nav-logo" aria-label="Grupo Wille">
+    <div class="nav-logo-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+    </div>
+    Grupo Wille
+  </a>
+  <nav class="nav-center" aria-label="Seções">
+    <a href="#ecossistema">Ecossistema</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <a href="#ecossistema" class="nav-pill">Conhecer Ecossistema</a>
+    <a href="#contato" class="btn-nav-cta">
+      Falar com Especialista
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <button class="ham" id="ham" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Menu mobile">
+  <a href="#ecossistema">Ecossistema</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contato" style="color:var(--y)">Falar com Especialista →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <h1 id="hero-h1" class="rv rd1">
+    Um ecossistema completo de<br><em>tecnologia para empresas</em><br>que querem escalar.
+  </h1>
+
+  <p class="hero-sub rv rd2">
+    O Grupo Wille conecta CRM, automação, marketing, pagamentos, gestão financeira e inteligência operacional em uma única estrutura tecnológica.
+  </p>
+
+  <div class="hero-ctas rv rd3">
+    <a href="#contato" class="btn btn-primary">
+      Falar com Especialista
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="#ecossistema" class="btn btn-secondary">Conhecer Ecossistema</a>
+  </div>
+
+  <!-- Trust -->
+  <div class="hero-trust rv rd5" role="list" aria-label="Números do Grupo Wille">
+    <div class="trust-item" role="listitem">
+      <span class="trust-num">+130</span>
+      <span class="trust-label">empresas atendidas</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-num">R$100M+</span>
+      <span class="trust-label">movimentados</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-num">7</span>
+      <span class="trust-label">soluções integradas</span>
+    </div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-num">100%</span>
+      <span class="trust-label">ecossistema próprio</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-sec" aria-label="Empresas do ecossistema Wille" role="region">
+  <div class="marquee-inner" id="marqueeInner">
+    <div class="marquee-track" aria-hidden="true">
+      <span class="m-item"><span class="m-dot"></span>Wille CRM</span>
+      <span class="m-item"><span class="m-dot"></span>FinWille</span>
+      <span class="m-item"><span class="m-dot"></span>Agência Wille</span>
+      <span class="m-item"><span class="m-dot"></span>Dispara Wille</span>
+      <span class="m-item"><span class="m-dot"></span>WillePay</span>
+      <span class="m-item"><span class="m-dot"></span>Wille Automação</span>
+      <span class="m-item"><span class="m-dot"></span>Wille Processos</span>
+    </div>
+  </div>
+</div>
+
+<!-- ECOSSISTEMA -->
+<section class="sec" id="ecossistema" aria-labelledby="eco-title">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Ecossistema Wille</span>
+      <h2 class="sec-title" id="eco-title">As empresas que formam<br><em>o ecossistema Wille</em></h2>
+      <p class="sec-desc">Cada solução foi construída para resolver um problema real. Juntas, formam a estrutura tecnológica mais completa para crescimento empresarial.</p>
+    </div>
+    <div class="eco-grid" role="list">
+
+      <article class="eco-card rv" role="listitem" aria-labelledby="eco1">
+        <span class="eco-num" aria-hidden="true">01</span>
+        <div class="eco-icon" style="background:rgba(139,92,246,.12)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 id="eco1">Wille CRM</h3>
+        <p class="eco-desc">Gestão comercial, funil de vendas, leads e atendimento em uma única plataforma integrada.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco1-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco1-body" hidden>
+          <p>Tenha visibilidade total do seu pipeline comercial. Acompanhe cada lead desde o primeiro contato até o fechamento, automatize follow-ups e gerencie sua equipe de vendas com dashboards em tempo real. O Wille CRM foi construído para times que querem vender mais com mais organização.</p>
+          <ul class="eco-features">
+            <li>Pipeline visual com etapas personalizáveis</li>
+            <li>Automação de tarefas e follow-ups</li>
+            <li>Histórico completo de cada contato</li>
+            <li>Integração nativa com Dispara Wille</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd1" role="listitem" aria-labelledby="eco2">
+        <span class="eco-num" aria-hidden="true">02</span>
+        <div class="eco-icon" style="background:rgba(20,184,166,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 id="eco2">FinWille</h3>
+        <p class="eco-desc">CRM financeiro para controle e gestão inteligente da operação financeira da sua empresa.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco2-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco2-body" hidden>
+          <p>Controle financeiro conectado ao seu pipeline de clientes. Visualize o fluxo de caixa, gerencie cobranças, antecipe gargalos e tome decisões com base em dados reais — não em achismos. O FinWille transforma a gestão financeira em uma vantagem competitiva.</p>
+          <ul class="eco-features">
+            <li>Contas a pagar e receber integradas</li>
+            <li>Fluxo de caixa em tempo real</li>
+            <li>Relatórios financeiros automatizados</li>
+            <li>Integração nativa com WillePay</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd2" role="listitem" aria-labelledby="eco3">
+        <span class="eco-num" aria-hidden="true">03</span>
+        <div class="eco-icon" style="background:rgba(251,146,60,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 id="eco3">Agência Wille</h3>
+        <p class="eco-desc">Marketing focado em performance, aquisição e crescimento empresarial com ROI mensurável.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco3-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco3-body" hidden>
+          <p>Não vendemos cliques — entregamos resultados. A Agência Wille combina tráfego pago, SEO, criativos e estratégia com foco exclusivo em conversão e retorno sobre investimento. Cada real investido tem destino, rastreamento e resultado documentado.</p>
+          <ul class="eco-features">
+            <li>Tráfego pago (Meta, Google, TikTok)</li>
+            <li>Criativos e copywriting focado em conversão</li>
+            <li>Relatórios de ROI completos e transparentes</li>
+            <li>Estratégia integrada ao ecossistema Wille</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd1" role="listitem" aria-labelledby="eco4">
+        <span class="eco-num" aria-hidden="true">04</span>
+        <div class="eco-icon" style="background:rgba(34,197,94,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 id="eco4">Dispara Wille</h3>
+        <p class="eco-desc">Disparos inteligentes para WhatsApp com foco em escala, personalização e comunicação eficiente.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco4-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco4-body" hidden>
+          <p>O WhatsApp tem 98% de taxa de abertura — o Dispara Wille coloca esse canal a favor do seu negócio em escala. Envie campanhas personalizadas, notificações automáticas, cobranças e sequências de nurturing para sua base com total rastreamento de resultados.</p>
+          <ul class="eco-features">
+            <li>Disparos em massa com personalização real</li>
+            <li>Sequências automáticas de mensagens</li>
+            <li>98% de taxa de abertura média</li>
+            <li>Integração direta com Wille CRM</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd2" role="listitem" aria-labelledby="eco5">
+        <span class="eco-num" aria-hidden="true">05</span>
+        <div class="eco-icon" style="background:rgba(255,206,0,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--y)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3 id="eco5">WillePay</h3>
+        <p class="eco-desc">Checkout de pagamentos otimizado para conversão. Zero taxa Wille — só o custo do gateway.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco5-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco5-body" hidden>
+          <p>A única taxa que você paga é a do gateway que você já escolheu. Nós não cobramos nada por cima. O WillePay entrega checkout transparente, otimizado para conversão, com suporte a Pix, boleto, cartão — e dashboard de vendas em tempo real.</p>
+          <ul class="eco-features">
+            <li>0% de taxa Wille por transação</li>
+            <li>Mercado Pago, Asaas, Stripe e outros</li>
+            <li>Checkout transparente otimizado</li>
+            <li>Dashboard de vendas em tempo real</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd3" role="listitem" aria-labelledby="eco6">
+        <span class="eco-num" aria-hidden="true">06</span>
+        <div class="eco-icon" style="background:rgba(99,102,241,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 id="eco6">Wille Automação</h3>
+        <p class="eco-desc">Automação de processos e integração operacional inteligente. Workflows que trabalham por você 24h.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco6-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco6-body" hidden>
+          <p>Transforme tarefas manuais em fluxos automáticos que rodam sozinhos enquanto sua equipe foca no que realmente importa. A Wille Automação conecta suas ferramentas, elimina retrabalho e escala sua operação sem precisar contratar mais pessoas.</p>
+          <ul class="eco-features">
+            <li>Fluxos automáticos no-code e low-code</li>
+            <li>Integração entre sistemas e plataformas</li>
+            <li>Ativado 24h por dia, 7 dias por semana</li>
+            <li>Redução drástica de erros operacionais</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+      <article class="eco-card rv rd2" role="listitem" aria-labelledby="eco7" style="grid-column:span 2">
+        <span class="eco-num" aria-hidden="true">07</span>
+        <div class="eco-icon" style="background:rgba(14,165,233,.1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3 id="eco7">Wille Processos</h3>
+        <p class="eco-desc">Organização de processos empresariais em uma plataforma acessível para toda a equipe. Qualquer colaborador visualiza os fluxos e funções da operação em tempo real.</p>
+        <button class="eco-expand-btn" aria-expanded="false" aria-controls="eco7-body">
+          <span class="eco-expand-label">Saiba mais</span>
+          <span class="eco-expand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="eco-body" id="eco7-body" hidden>
+          <p>Chega de conhecimento preso na cabeça de uma pessoa. O Wille Processos centraliza todos os fluxos e procedimentos da sua empresa em uma plataforma web acessível a qualquer colaborador. Onboarding mais rápido, operação mais consistente, escala sem caos.</p>
+          <ul class="eco-features">
+            <li>Processos organizados por função e departamento</li>
+            <li>Acesso via web para toda a equipe</li>
+            <li>Onboarding de novos colaboradores em horas</li>
+            <li>Atualização centralizada e em tempo real</li>
+          </ul>
+          <a href="#" class="eco-visit-btn" target="_blank" rel="noopener">Conhecer empresa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLOW — CONEXÃO -->
+<section class="sec flow-sec" id="conexao" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:600px;margin:0 auto">
+      <span class="eyebrow">Integração total</span>
+      <h2 class="sec-title" id="flow-title">Tudo conectado em<br><em>um único fluxo.</em></h2>
+      <p class="sec-desc" style="margin:0 auto">Todas as empresas do Grupo Wille trabalham integradas. Um dado que entra em um lugar aparece em todo o ecossistema.</p>
+    </div>
+    <div class="flow-container rv rd1">
+      <div class="flow-steps" role="list" aria-label="Fluxo do ecossistema Wille">
+        <div class="flow-step" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <span class="flow-label">Marketing</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+          </div>
+          <span class="flow-label">Leads</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step active" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="flow-label">CRM</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="flow-label">WhatsApp</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step active" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <span class="flow-label">Pagamentos</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="flow-label">Financeiro</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="flow-label">Automação</span>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step active" role="listitem">
+          <div class="flow-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <span class="flow-label">Escala</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMAS -->
+<section class="sec prob-sec" id="problemas" aria-labelledby="prob-title">
+  <div class="wrap">
+    <div class="prob-intro rv">
+      <span class="eyebrow">Identificamos as dores</span>
+      <h2 class="sec-title" id="prob-title">Sua empresa está <em>com esses problemas?</em></h2>
+      <p class="sec-desc prob-intro-desc">Se você se identificar com qualquer um desses cenários, sua empresa está deixando dinheiro na mesa — e o Grupo Wille pode mudar isso.</p>
+    </div>
+
+    <div class="prob-checklist" role="list">
+
+      <div class="prob-check-item rv" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Operação completamente descentralizada</div>
+          <div class="prob-check-desc">Informações espalhadas em planilhas, WhatsApp, e-mail e sistemas diferentes — sem nenhuma integração. Cada área trabalha em uma ilha.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd1" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Leads chegam e simplesmente somem</div>
+          <div class="prob-check-desc">Nenhum controle real sobre o funil. Oportunidades perdidas por falta de follow-up, histórico e visibilidade do pipeline comercial.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd1" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Crescimento sem previsibilidade</div>
+          <div class="prob-check-desc">Impossível planejar o próximo mês. Sem dados confiáveis, cada decisão vira um chute — e o risco aumenta com o crescimento.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd2" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Atendimento que decepciona clientes</div>
+          <div class="prob-check-desc">Clientes esperando, histórico perdido, equipe sem contexto. Cada atendimento começa do zero — e quem perde é a experiência do cliente.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd2" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Time refém de tarefas manuais</div>
+          <div class="prob-check-desc">Horas perdidas em copiar, colar, atualizar e reenviar. Processos que poderiam ser 100% automáticos travam o crescimento da equipe.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd3" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Financeiro, CRM e marketing desconectados</div>
+          <div class="prob-check-desc">Cada área usa um sistema diferente. Dados que não conversam, relatórios que conflitam e decisões tomadas com informação incompleta.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd3" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Conhecimento preso em pessoas, não em processos</div>
+          <div class="prob-check-desc">A empresa depende de colaboradores específicos para funcionar. Quando saem, o conhecimento vai junto — e o caos começa.</div>
+        </div>
+      </div>
+
+      <div class="prob-check-item rv rd4" role="listitem">
+        <div class="prob-x" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <div class="prob-check-text">
+          <div class="prob-check-title">Escala travada por estrutura frágil</div>
+          <div class="prob-check-desc">Cada vez que o volume aumenta, o caos aumenta junto. A estrutura não suporta crescimento — e contratar mais gente não resolve o problema.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Impact statement -->
+    <div class="prob-statement rv rd2">
+      <div class="prob-statement-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="prob-statement-text">
+        <div class="prob-statement-title">Se você marcou mentalmente mais de 3 itens, <em>sua empresa está em risco.</em></div>
+        <div class="prob-statement-desc">Cada dia sem estrutura é dinheiro perdido, cliente insatisfeito e crescimento travado. O Grupo Wille resolve tudo isso com um ecossistema integrado.</div>
+      </div>
+      <div class="prob-statement-cta">
+        <a href="#contato" class="btn btn-primary">Quero resolver isso</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="sec" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" id="beneficios" aria-labelledby="ben-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:580px;margin:0 auto">
+      <span class="eyebrow">Transformação real</span>
+      <h2 class="sec-title" id="ben-title">Mais controle. Mais automação.<br><em>Mais crescimento.</em></h2>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card rv"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><h4>Centralização total</h4><p>Toda a operação em um único ecossistema. Fim das planilhas e silos de dados.</p></div>
+      <div class="ben-card rv rd1"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></div><h4>Integração completa</h4><p>Todas as soluções se comunicam. Um dado atualizado em um lugar reflete em todo o sistema.</p></div>
+      <div class="ben-card rv rd2"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><h4>Escalabilidade</h4><p>Estrutura projetada para crescer com você. Quanto maior o volume, mais eficiente o sistema.</p></div>
+      <div class="ben-card rv rd3"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><h4>Gestão inteligente</h4><p>Dashboards e relatórios em tempo real para decisões estratégicas baseadas em dados.</p></div>
+      <div class="ben-card rv"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><h4>Automação de processos</h4><p>Fluxos automáticos que substituem tarefas manuais e liberam o time para o que importa.</p></div>
+      <div class="ben-card rv rd1"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h4>Dados centralizados</h4><p>Uma fonte única de verdade para toda a empresa. Fim das versões conflitantes de relatórios.</p></div>
+      <div class="ben-card rv rd2"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h4>Performance operacional</h4><p>Menos retrabalho, menos erro humano, mais velocidade de execução em todas as áreas.</p></div>
+      <div class="ben-card rv rd3"><div class="ben-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h4>Crescimento previsível</h4><p>Métricas claras, processos documentados e automações que sustentam o crescimento constante.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec" id="como-funciona" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:560px;margin:0 auto">
+      <span class="eyebrow">Processo claro</span>
+      <h2 class="sec-title" id="how-title">Como funciona<br><em>nosso ecossistema</em></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-item rv"><div class="how-num" aria-hidden="true">1</div><h4>Diagnóstico</h4><p>Entendemos a fundo sua operação, seus objetivos e os gargalos que impedem o crescimento.</p></div>
+      <div class="how-item rv rd1"><div class="how-num" aria-hidden="true">2</div><h4>Estruturação</h4><p>Conectamos as soluções ideais do ecossistema Wille para a realidade da sua empresa.</p></div>
+      <div class="how-item rv rd2"><div class="how-num" aria-hidden="true">3</div><h4>Implementação</h4><p>Ativamos automações, gestão e inteligência operacional com suporte em cada etapa.</p></div>
+      <div class="how-item rv rd3"><div class="how-num" aria-hidden="true">4</div><h4>Escala</h4><p>Otimização contínua com foco em crescimento sustentável e resultados cada vez maiores.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="sec clients-sec" id="clientes" aria-labelledby="clients-title">
+  <div class="wrap" style="text-align:center">
+    <div class="rv">
+      <span class="eyebrow">Confiança comprovada</span>
+      <h2 class="sec-title" id="clients-title">Empresas que confiam<br><em>no Grupo Wille</em></h2>
+    </div>
+    <div class="clients-logos rv rd1" role="list" aria-label="Clientes do Grupo Wille">
+      <div class="client-logo-item" role="listitem">Empresa Alpha</div>
+      <div class="client-logo-item" role="listitem">Grupo Meridian</div>
+      <div class="client-logo-item" role="listitem">Tech Solutions</div>
+      <div class="client-logo-item" role="listitem">Nexus Corp</div>
+      <div class="client-logo-item" role="listitem">Ágil Vendas</div>
+      <div class="client-logo-item" role="listitem">Prime Gestão</div>
+      <div class="client-logo-item" role="listitem">Scale Up</div>
+      <div class="client-logo-item" role="listitem">ConnectBiz</div>
+      <div class="client-logo-item" role="listitem">Vortex Digital</div>
+      <div class="client-logo-item" role="listitem">Apex Comercial</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="sec" id="resultados" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:560px;margin:0 auto">
+      <span class="eyebrow">Casos reais</span>
+      <h2 class="sec-title" id="results-title">Resultados que<br><em>impulsionam negócios.</em></h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card rv">
+        <span class="result-tag">Wille CRM + Dispara Wille</span>
+        <div class="result-num">+<span>312</span>%</div>
+        <p class="result-desc">Aumento na taxa de conversão de leads em 90 dias após implantação do CRM integrado com disparos automáticos de WhatsApp.</p>
+        <span class="result-co">Empresa do setor imobiliário · São Paulo</span>
+      </div>
+      <div class="result-card rv rd1">
+        <span class="result-tag">Wille Automação + Wille Processos</span>
+        <div class="result-num"><span>68</span>h</div>
+        <p class="result-desc">Horas mensais economizadas por empresa após automação de processos operacionais repetitivos e centralização de fluxos.</p>
+        <span class="result-co">Empresa de serviços · Rio de Janeiro</span>
+      </div>
+      <div class="result-card rv rd2">
+        <span class="result-tag">WillePay + FinWille</span>
+        <div class="result-num">R$<span>2.4</span>M</div>
+        <p class="result-desc">Movimentados em 6 meses com zero taxa Wille por transação, gerando economia direta de R$48k em custos operacionais.</p>
+        <span class="result-co">E-commerce nacional · Curitiba</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" id="depoimentos" aria-labelledby="depo-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:520px;margin:0 auto">
+      <span class="eyebrow">Prova social</span>
+      <h2 class="sec-title" id="depo-title">O que nossos<br><em>clientes dizem.</em></h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card rv">
+        <p class="depo-quote">O Wille CRM transformou completamente nosso processo comercial. Passamos a ter visibilidade total do funil e dobramos a conversão em 60 dias.</p>
+        <div class="depo-author">
+          <div class="depo-avatar" aria-hidden="true">MR</div>
+          <div><div class="depo-name">Marcos Ribeiro</div><div class="depo-meta">CEO · Construtora Ômega</div></div>
+        </div>
+      </div>
+      <div class="depo-card rv rd1">
+        <p class="depo-quote">A Agência Wille nos trouxe 3x mais leads qualificados com o mesmo orçamento. A diferença é que eles focam em resultado, não em likes.</p>
+        <div class="depo-author">
+          <div class="depo-avatar" aria-hidden="true">CA</div>
+          <div><div class="depo-name">Camila Andrade</div><div class="depo-meta">Diretora Comercial · Nexus Tech</div></div>
+        </div>
+      </div>
+      <div class="depo-card rv rd2">
+        <p class="depo-quote">O WillePay resolveu nosso checkout em 2 dias. Zero taxa Wille e integração com Asaas. Economizamos mais de R$8k por mês em custos de transação.</p>
+        <div class="depo-author">
+          <div class="depo-avatar" aria-hidden="true">FS</div>
+          <div><div class="depo-name">Felipe Santos</div><div class="depo-meta">Founder · Scale Up Digital</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:520px;margin:0 auto">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 class="sec-title" id="faq-title">Perguntas<br><em>frequentes</em></h2>
+    </div>
+    <div class="faq-list rv rd1" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">O Grupo Wille atende qualquer tipo de empresa?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Atendemos empresas de diferentes setores e portes. Nossas soluções são flexíveis e adaptáveis à realidade de cada negócio, desde pequenas empresas em crescimento até operações de médio e grande porte.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">Posso contratar apenas uma solução?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Cada empresa do ecossistema Wille pode ser contratada de forma individual. Você começa pela solução que resolve o problema mais urgente e vai expandindo conforme a necessidade.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">As plataformas funcionam integradas?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Esse é um dos maiores diferenciais do Grupo Wille. Todas as soluções foram construídas para se comunicar nativamente. Wille CRM, Dispara Wille, WillePay, FinWille e as demais ferramentas compartilham dados em tempo real.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">Vocês fazem implantação?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Oferecemos suporte completo de implantação, desde o diagnóstico inicial, configuração das ferramentas, treinamento da equipe e acompanhamento pós-ativação.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">As soluções possuem automações?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Automação é o coração do ecossistema Wille. A Wille Automação especializa-se em fluxos automáticos, mas todas as outras soluções também possuem recursos de automação embutidos, como o Dispara Wille e o próprio CRM.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">É possível integrar com WhatsApp?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. O Dispara Wille é a nossa solução dedicada ao WhatsApp, com disparos em escala, personalização e integração nativa com o CRM. Toda a comunicação via WhatsApp é gerenciada dentro do ecossistema.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">Como funciona a contratação?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Simples. Você entra em contato com nossa equipe, fazemos um diagnóstico da sua operação e apresentamos a combinação ideal de soluções. O processo de onboarding é rápido e acompanhado por especialistas do início ao fim.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">Existe suporte contínuo?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-body"><div class="faq-inner">Sim. Todos os clientes do Grupo Wille têm acesso a suporte dedicado com atendimento rápido e humanizado. Você nunca fica sozinho — nossa equipe acompanha sua operação de forma contínua.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="sec" id="contato" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <div class="cta-grid-bg" aria-hidden="true"></div>
+      <h2 id="cta-title">Transforme sua empresa com um<br><em>ecossistema completo</em> de tecnologia.</h2>
+      <p>CRM, automação, marketing, pagamentos e gestão conectados em uma única estrutura. Fale com um especialista e descubra por onde começar.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/55" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Falar com Especialista
+        </a>
+        <a href="#ecossistema" class="btn btn-secondary">Conhecer Ecossistema</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-row">
+          <div class="footer-brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+          </div>
+          Grupo Wille
+        </div>
+        <p class="footer-desc">Ecossistema completo de tecnologia, automação, marketing, pagamentos e gestão empresarial para empresas que querem escalar.</p>
+        <div class="footer-social" aria-label="Redes sociais">
+          <a href="#" class="footer-soc-btn" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="footer-soc-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://wa.me/55" class="footer-soc-btn" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h5>Ecossistema</h5>
+        <ul>
+          <li><a href="#ecossistema">Wille CRM</a></li>
+          <li><a href="#ecossistema">FinWille</a></li>
+          <li><a href="#ecossistema">Agência Wille</a></li>
+          <li><a href="#ecossistema">Dispara Wille</a></li>
+          <li><a href="#ecossistema">WillePay</a></li>
+          <li><a href="#ecossistema">Wille Automação</a></li>
+          <li><a href="#ecossistema">Wille Processos</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Grupo</h5>
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contato">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="https://wa.me/55" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:contato@grupowille.com.br">contato@grupowille.com.br</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Grupo Wille. Todos os direitos reservados. · CNPJ 00.000.000/0001-00</p>
+      <nav class="footer-legal" aria-label="Links legais">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">LGPD</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── NAV ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  const o = mob.classList.toggle('open');
+  ham.classList.toggle('open', o);
+  ham.setAttribute('aria-expanded', o);
+});
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mob.classList.remove('open'); ham.classList.remove('open'); ham.setAttribute('aria-expanded','false');
+}));
+
+/* ─── REVEAL ─── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* ─── CARD SPOTLIGHT ─── */
+document.querySelectorAll('.card, .prob-check-item').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* ─── FAQ ─── */
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const body = item.querySelector('.faq-body');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-body').style.maxHeight = null;
+      i.querySelector('.faq-btn').setAttribute('aria-expanded','false');
+    });
+    if(!open){
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight+'px';
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+/* ─── DASHBOARD CHART ─── */
+const chart = document.getElementById('dashChart');
+if(chart){
+  const vals = [35,55,42,68,48,72,58,85,62,78,55,90];
+  const max = Math.max(...vals);
+  vals.forEach((v,i) => {
+    const b = document.createElement('div');
+    b.className = 'bar-item' + (i===vals.length-1?' active':'');
+    b.style.height = (v/max*100)+'%';
+    chart.appendChild(b);
+  });
+}
+
+/* ─── BG CANVAS — particles ─── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+resize();
+window.addEventListener('resize', resize, {passive:true});
+function mkParticle(){
+  return {
+    x: Math.random()*W, y: Math.random()*H,
+    r: Math.random()*1.2+.3,
+    vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25,
+    a: Math.random()*.4+.05
+  };
+}
+for(let i=0;i<80;i++) particles.push(mkParticle());
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,206,0,${p.a})`;
+    ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+  });
+  requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+/* ─── FLOW step animation ─── */
+const flowSteps = document.querySelectorAll('.flow-step');
+let cur=0;
+setInterval(() => {
+  flowSteps.forEach(s=>s.classList.remove('active'));
+  flowSteps[cur].classList.add('active');
+  cur=(cur+1)%flowSteps.length;
+}, 1200);
+
+/* ─── ECO EXPAND ACCORDION ─── */
+document.querySelectorAll('.eco-expand-btn').forEach(btn => {
+  const bodyId = btn.getAttribute('aria-controls');
+  const body = document.getElementById(bodyId);
+  body.style.maxHeight = '0px';
+  body.removeAttribute('hidden');
+
+  btn.addEventListener('click', () => {
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    // close all others
+    document.querySelectorAll('.eco-expand-btn[aria-expanded="true"]').forEach(b => {
+      if(b !== btn) {
+        b.setAttribute('aria-expanded','false');
+        b.querySelector('.eco-expand-label').textContent = 'Saiba mais';
+        const ob = document.getElementById(b.getAttribute('aria-controls'));
+        ob.style.maxHeight = '0px';
+        ob.classList.remove('open');
+      }
+    });
+    if(!isOpen) {
+      btn.setAttribute('aria-expanded','true');
+      btn.querySelector('.eco-expand-label').textContent = 'Fechar';
+      body.style.maxHeight = body.scrollHeight + 'px';
+      body.classList.add('open');
+    } else {
+      btn.setAttribute('aria-expanded','false');
+      btn.querySelector('.eco-expand-label').textContent = 'Saiba mais';
+      body.style.maxHeight = '0px';
+      body.classList.remove('open');
+    }
+  });
+});
+
+/* ─── MARQUEE INFINITO ─── */
+(function(){
+  const inner = document.getElementById('marqueeInner');
+  if(!inner) return;
+  const original = inner.querySelector('.marquee-track');
+  // Duplica faixas suficientes para preencher qualquer tela sem lacunas
+  for(let i=0;i<8;i++){
+    const c = original.cloneNode(true);
+    c.setAttribute('aria-hidden','true');
+    inner.appendChild(c);
+  }
+  const trackW = original.offsetWidth;
+  let x = 0;
+  let paused = false;
+  const speed = 0.55; // px/frame — aumente para acelerar
+  const sec = inner.closest('.marquee-sec');
+  sec.addEventListener('mouseenter', ()=>{ paused=true; });
+  sec.addEventListener('mouseleave', ()=>{ paused=false; });
+  function tick(){
+    if(!paused){
+      x -= speed;
+      if(Math.abs(x) >= trackW) x += trackW; // reset suave sem salto
+      inner.style.transform = `translateX(${x}px)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
